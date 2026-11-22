@@ -228,8 +228,8 @@ function Platform.OpenWithCallback(Title, Type, Callback, StartingDirectory)
 			end
 
 			if #Files > 0 then
-				Path = Files[1]
-				CallbackResult = Callback(Files[1])
+				Path = Platform.ParsePath(Files[1])
+				CallbackResult = Callback(Path)
 			end
 
 			GotCallback:Invoke()
@@ -245,7 +245,6 @@ function Platform.OpenWithCallback(Title, Type, Callback, StartingDirectory)
 	GotCallback:Destroy()
 
 	if Path then
-		Path = Platform.ParsePath(Path)
 		return CallbackResult, Path
 	else
 		return
