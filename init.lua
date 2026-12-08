@@ -23,12 +23,12 @@
 	IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 	CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-	Version 1.4.1
+	Version 1.4.2
 ]]
 local ffi = require('ffi')
 
 local C = ffi.C
-local IsStupid = (love.system.getOS() == 'Windows')
+local IsStupid = (ffi.os == 'Windows')
 
 local exec
 
@@ -175,15 +175,17 @@ function Platform.Init(Identity)
 	Platform.IsWindows = IsStupid
 	Platform.Identity = Identity
 
-	love.filesystem.setSymlinksEnabled(true)
+	if love then
+		love.filesystem.setSymlinksEnabled(true)
 
-	if (not NativeFS) then error("Platform requires NativeFS Package!") end
+		if (not NativeFS) then error("Platform requires NativeFS Package!") end
 
-	local DocumentsFolder = Platform.GetDocuments()
+		local DocumentsFolder = Platform.GetDocuments()
 
-	if (not NativeFS.getInfo(DocumentsFolder)) then
-		print("Attempt to create documents folder")
-		NativeFS.createDirectory(DocumentsFolder)
+		if (not NativeFS.getInfo(DocumentsFolder)) then
+			print("Attempt to create documents folder")
+			NativeFS.createDirectory(DocumentsFolder)
+		end
 	end
 end
 
